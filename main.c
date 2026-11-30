@@ -66,3 +66,18 @@ int findMaxPackages(Event buffer[], int count) { //проверяет, есть 
 	}
 	return maxIndex; //возвращает нацденный индекс
 }
+
+int compareTime(const void* a, const void* b) {
+	const Event* first = (const Event*)a;
+	const Event* second = (const Event*)b;
+
+	int time1 = (*first).h * 60 + (*first).m; //время переводится в минуты от начала суток (10:30 переволится в 630 минут)
+	int time2 = (*second).h * 60 + (*second).m;
+
+	if (time1 < time2)
+		return -1; //первое событие раньше второго
+	if (time1 > time2)
+		return 1; //первое событие позже второго
+
+	return 0; //одинаковое время
+}
