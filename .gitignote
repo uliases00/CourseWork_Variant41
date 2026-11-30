@@ -1,0 +1,14 @@
+.vs/
+*.suo
+*.user
+Debug/
+Release/
+x64/
+x86/
+*.exe
+*.obj
+*.o
+*.pdb
+archive.txt
+.DS_Store
+Thumbs.db
