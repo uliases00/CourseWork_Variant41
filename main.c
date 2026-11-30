@@ -32,22 +32,37 @@ int isDuplicate(Event a, Event b) {
 	//два события считаются одинаковыми, если node, packages и failures совпадают (время при проверке дубликатов не учитывается)
 }
 
-int removeDuplicates(Event buffer[], int count) {
+int removeDuplicates(Event buffer[], int count) {//перебирает все события в буфере
 	int newCount = 0;
 
-	for (int i = 0; i < count; i++) {
+	for (int i = 0; i < count; i++) {//для каждого события проверяет, есть ли такое же среди уже оставленных
 		int duplicate = 0;
 
 		for (int j = 0; j < count; j++) {
 			if (isDuplicate(buffer[i], buffer[j])) {
 				duplicate = 1;
-				break;
+				break; //если совпадение найдено, событие не добавляется повторно
 			}
 		}
-		if (!duplicate) {
+		if (!duplicate) { 
 			buffer[newCount] = buffer[i];
-			newCount++;
+			newCount++; //если совпадения нет, событие сохраняется
 		}
 	}
-	return newCount;
+	return newCount; //возвращается новое количество уникальных событий
+}
+
+int findMaxPackages(Event buffer[], int count) { //проверяет, есть ли события в буфере
+	if (count == 0) {
+		return -1; //при отсутствии возвращает -1
+	}
+
+	int maxIndex = 0;
+
+	for (int i = 1; i < count; i++) {
+		if (buffer[i].packages > buffer[maxIndex].packages) { //сравнивает количество пакетов у всех событий
+			maxIndex = i; //запоминает индекс событя с максимальным значением
+		}
+	}
+	return maxIndex; //возвращает нацденный индекс
 }
