@@ -26,3 +26,7 @@ int readEvent(char* line, Event* event) {
 	}
 	return 1;
 }
+
+int isDuplicate(Event a, Event b) {
+	return a.node == d.node && a.packages == b.packages && a.failures == b.failures;
+}
