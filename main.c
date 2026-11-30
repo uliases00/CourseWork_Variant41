@@ -14,3 +14,15 @@ typedef struct {
 	int packages;
 	int failures;
 } Event; //хранятся данные одного события
+
+int readEvent(char* line, Event* event) {
+	char extra;
+
+	if (sscanf(line, "%d:%d %d %d %d %c", (*event).h, (*event).m, (*event).node, (*event).packages, (*event).failures, &extra) != 5) { //получает строку с сообщением и разбирает ее на 5 полей проверяет правильность времени
+		return 0;
+	}
+	if ((*event).h < 0 || (*event).h > 23 || (*event).m < 0 || (*event).m > 59 || (*event).node < 0 || (*event).packages < 0 || (*event).failures < 0) { //проверяет правильность времени и проверяет, что остальные значения неотрицательные
+		return 0;
+	}
+	return 1;
+}
