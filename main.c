@@ -28,5 +28,26 @@ int readEvent(char* line, Event* event) {
 }
 
 int isDuplicate(Event a, Event b) {
-	return a.node == d.node && a.packages == b.packages && a.failures == b.failures;
+	return a.node == d.node && a.packages == b.packages && a.failures == b.failures; 
+	//два события считаются одинаковыми, если node, packages и failures совпадают (время при проверке дубликатов не учитывается)
+}
+
+int removeDuplicates(Event buffer[], int count) {
+	int newCount = 0;
+
+	for (int i = 0; i < count; i++) {
+		int duplicate = 0;
+
+		for (int j = 0; j < count; j++) {
+			if (isDuplicate(buffer[i], buffer[j])) {
+				duplicate = 1;
+				break;
+			}
+		}
+		if (!duplicate) {
+			buffer[newCount] = buffer[i];
+			newCount++;
+		}
+	}
+	return newCount;
 }
