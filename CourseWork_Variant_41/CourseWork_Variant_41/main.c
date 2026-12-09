@@ -21,6 +21,7 @@ int removeDuplicates(Event buffer[], int count);
 int findMaxPackages(Event buffer[], int count);
 int compareTime(const void* a, const void* b);
 int writeArchive(Event buffer[], int count);
+int processBuffer(Event buffer[], int* count, int* totalDuplicates, int* totalArchived);
 
 int main() {
     setlocale(LC_CTYPE, ".UTF-8");
@@ -146,4 +147,48 @@ int writeArchive(Event buffer[], int count) {
     fclose(file); //закрывает файл после заверении записи
 
     return 1; //если запись прошла успешно
+}
+
+// Обработка буфера
+int processBuffer(Event buffer[], int* count,
+    int* totalDuplicates, int* totalArchived) { //удаляет дубликаты, находит максимальное значение packages, сортирует записи по времени и записывает их в архив
+
+    if (*count == 0) {
+        return 1;
+    }
+
+    int oldCount = *count; //запоминает первоначальное количество записей
+
+    *count = removeDuplicates(buffer, *count); //удаляет дубликаты 
+
+    *totalDuplicates += oldCount - *count; //подсчитывает количество удаленных повторений
+
+    printf("\nОбработка буфера:\n");
+    printf("Записей до удаления дубликатов: %d\n", oldCount);
+    printf("Удалено дубликатов: %d\n", oldCount - *count);
+
+    int maxIndex = findMaxPackages(buffer, *count); 
+
+    if (maxIndex != -1) { //находит событие с максимальным количеством пакетов
+        printf("Максимальное количество packages: %d\n",
+            buffer[maxIndex].packages);
+
+        printf("Время события: %02d:%02d\n",
+            buffer[maxIndex].h,
+            buffer[maxIndex].m);
+    }
+
+    qsort(buffer, *count, sizeof(Event), compareTime); //сортирует оставшиеся события по времени
+
+    if (!writeArchive(buffer, *count)) {  //записывает события в архи
+        return 0;
+    }
+
+    *totalArchived += *count;  //увеличивает счетчик архивированных событий
+
+    printf("Записано в архив: %d\n", *count);
+
+    *count = 0; //очищает буфер для дальнейшей работы
+
+    return 1;
 }
