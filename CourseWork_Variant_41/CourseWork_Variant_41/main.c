@@ -17,6 +17,7 @@ typedef struct {
 
 int readEvent(char* line, Event* event);
 int isDuplicate(Event a, Event b);
+int removeDuplicates(Event buffer[], int count);
 
 int main() {
     setlocale(LC_CTYPE, ".UTF-8");
@@ -60,4 +61,27 @@ int isDuplicate(Event a, Event b) { //проверет, являются ли д
         a.node == b.node &&
         a.packages == b.packages &&
         a.failures == b.failures;
+}
+
+// Удаление дубликатов
+int removeDuplicates(Event buffer[], int count) {
+    int newCount = 0; //хранит количество уникальных записей
+
+    for (int i = 0; i < count; i++) { //перебирает все события
+        int duplicate = 0;
+
+        for (int j = 0; j < newCount; j++) {
+            if (isDuplicate(buffer[i], buffer[j])) {
+                duplicate = 1;
+                break; //если совпадение найдено, событие не добавляется повторно
+            }
+        }
+
+        if (!duplicate) {
+            buffer[newCount] = buffer[i];
+            newCount++; //если совпадений нет, событие сохраняется
+        }
+    }
+
+    return newCount; //возвращается новое количество уникальных событий
 }
