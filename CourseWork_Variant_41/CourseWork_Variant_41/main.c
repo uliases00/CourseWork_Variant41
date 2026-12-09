@@ -18,6 +18,7 @@ typedef struct {
 int readEvent(char* line, Event* event);
 int isDuplicate(Event a, Event b);
 int removeDuplicates(Event buffer[], int count);
+int findMaxPackages(Event buffer[], int count);
 
 int main() {
     setlocale(LC_CTYPE, ".UTF-8");
@@ -84,4 +85,21 @@ int removeDuplicates(Event buffer[], int count) {
     }
 
     return newCount; //возвращается новое количество уникальных событий
+}
+
+// Поиск события с максимальным количеством packages
+int findMaxPackages(Event buffer[], int count) {
+    if (count == 0) { //проверяет есть ли событие в буфере
+        return -1; //при остутствии
+    }
+
+    int maxIndex = 0;
+
+    for (int i = 1; i < count; i++) {
+        if (buffer[i].packages > buffer[maxIndex].packages) { //сравнивает количество пакетов у всех событий
+            maxIndex = i; //запоминает индекс события с  максимальным значением
+        }
+    }
+
+    return maxIndex; //возвращает найденый индекс
 }
