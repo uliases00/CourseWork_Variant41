@@ -19,6 +19,7 @@ int readEvent(char* line, Event* event);
 int isDuplicate(Event a, Event b);
 int removeDuplicates(Event buffer[], int count);
 int findMaxPackages(Event buffer[], int count);
+int compareTime(const void* a, const void* b);
 
 int main() {
     setlocale(LC_CTYPE, ".UTF-8");
@@ -102,4 +103,23 @@ int findMaxPackages(Event buffer[], int count) {
     }
 
     return maxIndex; //возвращает найденый индекс
+}
+
+// Сравнение событий по времени
+int compareTime(const void* a, const void* b) {
+    const Event* first = (const Event*)a;
+    const Event* second = (const Event*)b;
+
+    int time1 = first->h * 60 + first->m; //переводит время в минуты
+    int time2 = second->h * 60 + second->m;
+
+    if (time1 < time2) {
+        return -1; //если первое событие раньше второго
+    }
+
+    if (time1 > time2) {
+        return 1;//если первое событие позже второго
+    }
+
+    return 0; //если время одинаковое
 }
