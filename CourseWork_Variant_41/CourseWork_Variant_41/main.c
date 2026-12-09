@@ -16,6 +16,7 @@ typedef struct {
 } Event;
 
 int readEvent(char* line, Event* event);
+int isDuplicate(Event a, Event b);
 
 int main() {
     setlocale(LC_CTYPE, ".UTF-8");
@@ -50,4 +51,13 @@ int readEvent(char* line, Event* event) { //указывает на строку
     }
 
     return 1; //если сообщение правильное
+}
+
+// Проверка двух событий на совпадение всех полей
+int isDuplicate(Event a, Event b) { //проверет, являются ли две записи дубликатами
+    return a.h == b.h &&
+        a.m == b.m &&
+        a.node == b.node &&
+        a.packages == b.packages &&
+        a.failures == b.failures;
 }
