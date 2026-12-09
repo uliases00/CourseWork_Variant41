@@ -4,13 +4,50 @@
 #include <string.h>
 #include <locale.h>
 
-#define MAX_EVENTS 100
-#define ARCHIVE_LIMIT 90
+#define MAX_EVENTS 100 //максимальное количество событий в буфере
+#define ARCHIVE_LIMIT 90 //процент выполнения, при котором запускается архивация
 
 typedef struct {
-    int h;
-    int m;
-    int node;
-    int packages;
-    int failures;
+    int h; //часы
+    int m; //минуты
+    int node; //номер узла
+    int packages; //количество пакетов
+    int failures;//количество ошибок
 } Event;
+
+int readEvent(char* line, Event* event);
+
+int main() {
+    setlocale(LC_CTYPE, ".UTF-8");
+
+
+
+    return 0;
+}
+
+// Чтение и проверка одного события
+int readEvent(char* line, Event* event) { //указывает на строку и на стркутуру, в которую записываются данные
+    char extra;
+
+    if (sscanf(line, "%d:%d %d %d %d %c",
+        &event->h,
+        &event->m,
+        &event->node,
+        &event->packages,
+        &event->failures,
+        &extra) != 5) { //полуачает строку с сообщением и разбивает ее на 5 полей
+
+        return 0;
+    }
+
+    if (event->h < 0 || event->h > 23 ||
+        event->m < 0 || event->m > 59 ||
+        event->node < 0 ||
+        event->packages < 0 ||
+        event->failures < 0) { //проверяет, что остальные значения неотрицательные
+
+        return 0; //если сообщение неправильное
+    }
+
+    return 1; //если сообщение правильное
+}
